@@ -1,0 +1,90 @@
+# Navigation API Contract for ROS 2 Documentation
+
+# This contract defines the navigation structure and API endpoints
+# for the educational module on ROS 2 for humanoid robot control
+
+openapi: 3.0.0
+info:
+  title: ROS 2 Documentation Navigation API
+  version: 1.0.0
+  description: API for navigating and accessing educational content about ROS 2 for humanoid robots
+
+paths:
+  /module-1:
+    get:
+      summary: Get module overview
+      description: Returns the overview page for Module 1: The Robotic Nervous System (ROS 2)
+      responses:
+        '200':
+          description: Module overview page
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for the module overview
+
+  /module-1/ros2-basics:
+    get:
+      summary: Get ROS 2 basics chapter
+      description: Returns the ROS 2 fundamentals chapter covering core architecture
+      responses:
+        '200':
+          description: ROS 2 basics chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for ROS 2 basics chapter
+
+  /module-1/nodes-topics-services:
+    get:
+      summary: Get communication model chapter
+      description: Returns the ROS 2 communication model chapter covering nodes, topics, and services
+      responses:
+        '200':
+          description: Communication model chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for communication model chapter
+
+  /module-1/urdf-python-integration:
+    get:
+      summary: Get URDF and Python integration chapter
+      description: Returns the URDF modeling and Python ROS integration chapter
+      responses:
+        '200':
+          description: URDF and Python integration chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for URDF and Python integration chapter
+
+components:
+  schemas:
+    ChapterContent:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the chapter
+        content:
+          type: string
+          description: HTML content of the chapter
+        learningObjectives:
+          type: array
+          items:
+            type: string
+          description: List of learning objectives for the chapter
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: List of prerequisites for the chapter
+        examples:
+          type: array
+          items:
+            type: string
+          description: List of code examples in the chapter

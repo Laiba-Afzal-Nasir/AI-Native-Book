@@ -1,0 +1,90 @@
+# Navigation API Contract for Digital Twin Simulation Documentation
+
+# This contract defines the navigation structure and API endpoints
+# for the educational module on Digital Twin simulation for humanoid robots
+
+openapi: 3.0.0
+info:
+  title: Digital Twin Simulation Documentation Navigation API
+  version: 1.0.0
+  description: API for navigating and accessing educational content about Gazebo and Unity digital twins
+
+paths:
+  /module-2:
+    get:
+      summary: Get module overview
+      description: Returns the overview page for Module 2: The Digital Twin (Gazebo & Unity)
+      responses:
+        '200':
+          description: Module overview page
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for the module overview
+
+  /module-2/gazebo-physics:
+    get:
+      summary: Get Gazebo physics chapter
+      description: Returns the physics simulation with Gazebo chapter covering gravity, collisions, joints, and humanoid dynamics
+      responses:
+        '200':
+          description: Gazebo physics chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for Gazebo physics chapter
+
+  /module-2/unity-digital-twin:
+    get:
+      summary: Get Unity digital twin chapter
+      description: Returns the high-fidelity digital twins with Unity chapter covering visual realism and human-robot interaction
+      responses:
+        '200':
+          description: Unity digital twin chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for Unity digital twin chapter
+
+  /module-2/sensor-simulation:
+    get:
+      summary: Get sensor simulation chapter
+      description: Returns the sensor simulation chapter covering LiDAR, depth cameras, IMUs, and ROS 2 integration
+      responses:
+        '200':
+          description: Sensor simulation chapter content
+          content:
+            text/html:
+              schema:
+                type: string
+                description: HTML content for sensor simulation chapter
+
+components:
+  schemas:
+    ChapterContent:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the chapter
+        content:
+          type: string
+          description: HTML content of the chapter
+        learningObjectives:
+          type: array
+          items:
+            type: string
+          description: List of learning objectives for the chapter
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: List of prerequisites for the chapter
+        examples:
+          type: array
+          items:
+            type: string
+          description: List of code examples in the chapter

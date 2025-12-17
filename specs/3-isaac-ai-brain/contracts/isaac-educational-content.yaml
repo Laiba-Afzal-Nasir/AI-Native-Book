@@ -1,0 +1,89 @@
+# API Contract: Isaac Sim Educational Content
+
+## Isaac Sim Environment Configuration Endpoint
+
+**Endpoint**: `/isaac-sim/env-config`
+
+### Request
+```json
+{
+  "environment_name": "string",
+  "physics_settings": {
+    "gravity": "number",
+    "friction": "number"
+  },
+  "lighting": {
+    "directional_lights": "array",
+    "point_lights": "array"
+  },
+  "objects": "array",
+  "sensor_configs": "array"
+}
+```
+
+### Response
+```json
+{
+  "status": "string",
+  "environment_id": "string",
+  "validation_errors": "array"
+}
+```
+
+## Isaac ROS Perception Pipeline Endpoint
+
+**Endpoint**: `/isaac-ros/perception-pipeline`
+
+### Request
+```json
+{
+  "pipeline_name": "string",
+  "sensor_inputs": ["camera", "lidar", "imu"],
+  "acceleration_settings": {
+    "gpu_enabled": "boolean",
+    "compute_units": "number"
+  },
+  "vslam_config": {
+    "feature_detection": "string",
+    "mapping_resolution": "number"
+  }
+}
+```
+
+### Response
+```json
+{
+  "status": "string",
+  "pipeline_id": "string",
+  "processing_rate_fps": "number"
+}
+```
+
+## Nav2 Bipedal Navigation Endpoint
+
+**Endpoint**: `/nav2/bipedal-nav`
+
+### Request
+```json
+{
+  "goal_pose": {
+    "x": "number",
+    "y": "number",
+    "theta": "number"
+  },
+  "bipedal_params": {
+    "step_size": "number",
+    "balance_threshold": "number"
+  },
+  "robot_config": "string"
+}
+```
+
+### Response
+```json
+{
+  "status": "string",
+  "path": "array",
+  "execution_status": "string"
+}
+```
